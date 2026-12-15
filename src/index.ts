@@ -55,11 +55,11 @@ const sendDiscordNotification = async (
   const to = formatAddresses(email.to)
   const cc = formatAddresses(email.cc)
   const bcc = formatAddresses(email.bcc)
-  const subject = message.headers.get("subject")
+  const subject = email.subject || "No Subject"
 
   const markdownBody = convertEmailToMarkdown(email)
   const headerLines = [
-    `件名: ${subject || "No Subject"}`,
+    `件名: ${subject}`,
     `From: ${from}`,
     `To: ${to}`,
     `CC: ${cc}`,
