@@ -55,7 +55,7 @@ const sendDiscordNotification = async (
   const to = formatAddresses(email.to)
   const cc = formatAddresses(email.cc)
   const bcc = formatAddresses(email.bcc)
-  const subject = formatEmailSubject(email)
+  const subject = email.subject || "No Subject"
 
   const markdownBody = convertEmailToMarkdown(email)
   const headerLines = [
@@ -73,8 +73,6 @@ const sendDiscordNotification = async (
 
   await sendDiscordChunks(chunks, webhookUrls)
 }
-
-const formatEmailSubject = (email: PostalMime.Email): string => email.subject || "No Subject"
 
 const formatAddresses = (addresses: PostalMime.Address[] | undefined): string => {
   if (!addresses || addresses.length === 0) {
